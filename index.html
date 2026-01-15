@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="description" content="Calculadora de interés compuesto con aportes mensuales y gráficos" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interés Compuesto</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <main class="container">
+    <header class="hero">
+      <div>
+        <h1>Calculadora de Interés Compuesto</h1>
+        <p>Con aportes mensuales, evolución mes a mes y gráficos (barras, línea y torta).</p>
+      </div>
+      <div class="badge">JS + Chart.js</div>
+    </header>
+
+    <section class="card">
+      <h2>Datos</h2>
+
+      <form id="form" class="form">
+        <div class="grid">
+          <label>
+            Capital inicial
+            <input id="capital" type="number" min="0" step="0.01" placeholder="Ej: 100000" required />
+          </label>
+
+          <label>
+            Tasa anual (%)
+            <input id="tasa" type="number" min="0" step="0.01" placeholder="Ej: 60" required />
+          </label>
+
+          <label>
+            Años
+            <input id="anios" type="number" min="0" step="1" placeholder="Ej: 2" required />
+          </label>
+
+          <label>
+            Capitalización (nominal)
+            <select id="frecuencia">
+              <option value="12">Mensual (12)</option>
+              <option value="4">Trimestral (4)</option>
+              <option value="2">Semestral (2)</option>
+              <option value="1">Anual (1)</option>
+              <option value="365">Diaria (365)</option>
+            </select>
+          </label>
+
+          <label class="span-2">
+            Aporte mensual (opcional)
+            <input id="aporteMensual" type="number" min="0" step="0.01" placeholder="Ej: 50000" value="0" />
+            <small class="hint">Se suma al final de cada mes (modelo simple y súper común).</small>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn">Calcular</button>
+          <button type="button" id="btnEjemplo" class="btn ghost">Cargar ejemplo</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Resultados</h2>
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-label">Invertido</div>
+          <div class="kpi-value" id="invertido">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Ganancia</div>
+          <div class="kpi-value" id="ganancia">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Monto final</div>
+          <div class="kpi-value" id="montoFinal">—</div>
+        </div>
+      </div>
+
+      <div class="charts">
+        <div class="chart-card">
+          <h3>Invertido vs Ganancia vs Final</h3>
+          <canvas id="barChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <h3>Distribución (torta)</h3>
+          <canvas id="pieChart"></canvas>
+        </div>
+
+        <div class="chart-card span-2">
+          <h3>Evolución (mes a mes)</h3>
+          <canvas id="lineChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="table-head">
+        <h2>Tabla (mes a mes)</h2>
+        <button type="button" id="btnToggleTabla" class="btn ghost small">Mostrar/ocultar</button>
+      </div>
+
+      <div id="tablaWrap" class="table-wrap">
+        <table class="table" aria-label="Evolución mes a mes">
+          <thead>
+            <tr>
+              <th>Mes</th>
+              <th>Invertido acumulado</th>
+              <th>Balance</th>
+              <th>Ganancia</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyTabla"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Hecho en JS puro. Si querés después lo hacemos versión React ✨
+    </footer>
+  </main>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
